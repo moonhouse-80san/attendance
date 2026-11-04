@@ -370,6 +370,15 @@ function server_time()
 	<!--@elseif(!$is_logged)-->
 		<div class="alert alert-error">{$lang->msg_not_logged}</div>
 	<!--@end-->
+
+	<div cond="$logged_info->is_admin=='Y' || $is_logged" class="sbtn_small sbtn-dark">
+		<!--@if($module_info->calendar != 'Y')-->
+				<a href="#" onclick="toggle_object('calendar'); return false;" >
+				<strong>{$year}년 {$month}월 {$day}일</strong></a>
+			<!--@else-->
+				<strong>{$year}년 {$month}월 {$day}일</strong>
+		<!--@end-->
+	</div>
 </div>
 {@ if(!$mi->board_type) $mi->board_type = 'board'; }
 <include target="board.html" cond="$mi->board_type == 'board'" />

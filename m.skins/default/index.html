@@ -196,9 +196,12 @@
 							{$oDocument->getContentText(text)}
                         <!--@else-->
                             {@$greetings_filtering = str_replace('<','&lt;',$data->greetings)}
-                            <!--@if($data->greetings!='^admin_checked^' && $data->greetings!='^auto^')-->{cut_str($greetings_filtering, $mi->greetings_cut_size, '...')}
+                            {@$is_auto = strpos($greetings_filtering, '^auto^') === 0}
+                            {@$greetings_filtering = $is_auto ? substr($greetings_filtering, 6) : $greetings_filtering}
+                            <!--@if($is_auto)--><span style="display:inline-block;padding:1px 6px;margin-right:4px;border-radius:3px;background:#5bc0de;color:#fff;font-size:11px;font-weight:bold;line-height:16px;vertical-align:middle">Auto</span><!--@end-->
+                            <!--@if($data->greetings!='^admin_checked^' && $greetings_filtering !== '')-->{cut_str($greetings_filtering, $mi->greetings_cut_size, '...')}
                             <!--@elseif($data->greetings=='^admin_checked^')-->{$lang->attendance_admin_checked}
-                            <!--@elseif($data->greetings=='^auto^')-->{$lang->attend_auto_check}
+                            <!--@elseif($is_auto)-->{$lang->attend_auto_check}
                             <!--@else-->{$lang->default_greetings}
                             <!--@end-->
                         <!--@end-->

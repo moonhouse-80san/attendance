@@ -125,7 +125,7 @@ class attendanceController extends attendance
 		$g_obj = Context::getRequestVars();
 
 		//인사말 필터링('#'시작문자 '^'시작문자 필터링)
-		if (preg_match("/^\#/", $g_obj->greetings))
+		if (preg_match("/^[#^]/", $g_obj->greetings))
 		{
 			return $this->makeObject(-1, 'attend_greetings_error');
 		}
@@ -454,6 +454,16 @@ class attendanceController extends attendance
 					return $this->makeObject(-1, 'attend_error_no_greetings');
 				}
 				$obj->greetings = "#" . $output->get('document_srl');
+			}
+		}
+
+		// 자동출석('^auto^')은 관리자 인사말 목록에서 무작위로 골라 '^auto^' 뒤에 붙여 저장
+		if ($obj->greetings === '^auto^' && $config->greeting_list)
+		{
+			$greetingList = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $config->greeting_list))));
+			if ($greetingList)
+			{
+				$obj->greetings = '^auto^' . mb_substr($greetingList[array_rand($greetingList)], 0, 244);
 			}
 		}
 
